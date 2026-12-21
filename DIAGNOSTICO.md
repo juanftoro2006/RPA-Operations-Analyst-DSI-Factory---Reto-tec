@@ -80,3 +80,24 @@ Es un tercer incidente, independiente de los otros dos:
 - **El 92% de la facturación electrónica parece un detalle menor.** Ese número cuenta ejecuciones (11 de 12), no facturas. Detrás de esa ejecución que falla cada día hay 3.200 facturas del Cliente B apartadas, y es un cliente Critical.
 
 ## 5. Cómo lo comprobé
+
+### Causa raíz: el servidor se quedó sin memoria
+
+- **Hipótesis inicial:** la base de datos se cayó, porque el error que más se repite en el log, es el de conexión a rpa-prod-db.
+- **Cómo la puse a prueba:** ordené el log por hora y miré qué pasó primero.
+  - La memoria sube antes de cualquier error: 91% a las 02:14, 96% a las 02:22 y 99% a las 02:29 UTC.
+  - A las 02:31:14 el sistema mata el proceso del worker-1 por falta de memoria.
+  - El primer error de conexión a la base de datos aparece 8 segundos después, a las 02:31:22, ya en el reinicio.
+- **Qué salió:** la hipótesis de la base de datos se cae. Si la base de datos fuera la causa, el error habría aparecido antes y las 812 facturas no se habrían radicado. La causa es la memoria.
+- **Prueba cruzada:** el log dice 812 de 1.842 facturas radicadas. 1.842 − 812 = 1.030, que es justo lo que tiene la cola de radicación en el Anexo C. Los tres anexos cuentan la misma historia.
+
+### Otro hallazgo: el NIT inválido no tiene que ver con la radicación
+
+- **Hipótesis inicial:** las facturas rechazadas por NIT inválido eran parte del mismo problema de radicación, porque las dos cosas son de facturas y fallaron la misma semana.
+- **Cómo la puse a prueba:** comparé los dos casos en cuatro puntos.
+  - **Cliente:** el NIT es del Cliente B; la radicación es del Cliente A.
+  - **Cola:** las facturas del NIT están en q.facturacion.electronica.dlq; las de radicación, en q.radicacion.eps.
+  - **Fecha:** el primer rechazo por NIT es del 15 a las 10:04 UTC; la radicación falla desde el 17.
+  - **Error:** en el log de radicación no aparece ningún error de NIT; solo memoria y conexión.
+  - **Qué salió:** la hipótesis se cae. Además, la cola normal de facturación sigue trabajando (2 consumidores, mensaje más antiguo de hace 3 minutos): el bot está vivo y lo que falla es un dato. Es un incidente aparte.
+  
