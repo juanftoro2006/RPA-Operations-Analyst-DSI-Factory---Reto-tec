@@ -35,4 +35,10 @@ Cierro las dos horas dejando registro de lo hecho y de lo que queda pendiente co
 
 ## 3. Lo que no voy a hacer
 
+1. **No modifico código.** Los cambios los hace el RPA Developer, previo ticket (Anexo C, parte 5).
+2. **No toco el servidor ni aumento la memoria.** Eso le corresponde a la Dirección de Operaciones de Producto. Además, aumentar la memoria solo aplaza el problema, no lo resuelve (ver Diagnóstico, Parte 3).
+3. **No trato el timeout de la base de datos como un incidente aparte.** Es una consecuencia de la caída del bot de radicación: la conexión funcionó durante las 812 facturas que sí se procesaron.
+4. **No atiendo el 0% del kardex.** Corresponde a sábado y domingo, días sin información que procesar. No es una falla.
+5. **No reproceso las 3.200 facturas rechazadas.** Mientras el NIT no esté corregido, volverían a fallar. Cuando se corrija, se reprocesan por lotes.
+
 ## 4. La llamada que nadie contesta
