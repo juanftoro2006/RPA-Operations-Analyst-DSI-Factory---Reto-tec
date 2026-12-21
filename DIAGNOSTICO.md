@@ -68,4 +68,15 @@ Es un tercer incidente, independiente de los otros dos:
 
 ## 4. Lo que parece problema y no lo es, y lo que no lo parece y sí lo es
 
+### Parece un problema y no lo es
+
+- **El kardex del Cliente C en 0% el 17 y el 18.** Esos días fueron sábado y domingo y el bot solo corre de lunes a viernes. El tablero dice que no se esperaba ninguna ejecución; el 0% sale de dividir entre cero, no de una falla.
+- **El error de conexión con la base de datos.** Es lo que más se repite en el log (cerca de 200 líneas) y parece la causa. No lo es: la conexión funcionó durante las 812 facturas y el error solo aparece después de que el servidor se quedó sin memoria (ver P2).
+
+### No parece un problema y sí lo es
+
+- **El bot de autorizaciones del Cliente A marca 100% de éxito, pero tarda el doble.** Pasó de 22 minutos a 38, 41 y 44 desde el 17. Su cola tiene 268 solicitudes esperando y la más antigua lleva 1 hora y 12 minutos. Termina bien, pero cada vez más lento, y es un cliente Elite.
+- **El bot de radicación muestra una duración normal (71 a 73 minutos) aunque está fallando.** El tablero mide desde que arranca hasta que se detiene, no hasta que termina bien. Quien mire solo la duración no ve que algo va mal.
+- **El 92% de la facturación electrónica parece un detalle menor.** Ese número cuenta ejecuciones (11 de 12), no facturas. Detrás de esa ejecución que falla cada día hay 3.200 facturas del Cliente B apartadas, y es un cliente Critical.
+
 ## 5. Cómo lo comprobé
