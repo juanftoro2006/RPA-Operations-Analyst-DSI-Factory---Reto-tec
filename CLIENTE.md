@@ -14,7 +14,7 @@ Pregunta corta: ¿autorizaciones corre en el mismo servidor? Desde el 17 se volv
 Buenos días. Ya identificamos el problema y lo escalamos como prioridad máxima para que sus cuentas queden radicadas antes del cierre del miércoles 21.
 Qué pasó: desde el viernes en la noche, el proceso automático que radica en el portal de la EPS se detuvo antes de terminar. Alcanzó a radicar 812 cuentas y quedan 1.030 pendientes. El área técnica está revisando por qué se detuvo, para que no se repita.
 El área técnica ya tiene la solicitud para corregir la falla y volver a correr el proceso esta mañana.
-A las 10:00 a. m. le escribo con la hora confirmada, aunque todavía no esté resuelto.
+Antes del mediodía le escribo con el avance, aunque todavía no esté resuelto.
 Cuando quede listo, le confirmo que las 1.030 aparecen en el portal.
 Quedo atento a cualquier pregunta.
 
