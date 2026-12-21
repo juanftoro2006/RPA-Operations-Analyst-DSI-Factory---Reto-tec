@@ -18,4 +18,15 @@ Antes del mediodía le escribo con el avance, aunque todavía no esté resuelto.
 Cuando quede listo, le confirmo que las 1.030 aparecen en el portal.
 Quedo atento a cualquier pregunta.
 
-## 3c. 
+## 3c. Reporte a la coordinadora (11:00)
+
+Buenos días. Le comparto el avance y respondo sus dos preguntas.
+Avance: el área técnica confirmó que hoy corrige la falla, aunque todavía no me da la hora. Apenas la tenga, se la paso.
+Radicar a mano: por ahora no. Si su equipo radica y luego el proceso vuelve a correr, las mismas cuentas se pueden radicar dos veces.
+Plan B: si a las 2:00 p. m. el proceso no ha corrido, coordino con el área técnica una lista exacta de cuentas para que sus dos personas las radiquen a mano, sin duplicar, y así proteger el cierre del miércoles.
+Descuento: esa decisión no me corresponde. Ya le pasé su pregunta al área comercial, que maneja el contrato, y le responderán directamente.
+A las 2:00 p. m. le escribo de nuevo, esté resuelto o no.
+
+**Qué decidí solo:** no radicar a mano por ahora, la hora del plan B y la del próximo aviso, porque son decisiones operativas y reversibles.
+**Qué consulté y a quién:** al área comercial, la pregunta del descuento; y al líder técnico, cómo separar las cuentas pendientes si hay que radicar a mano.
+**Por qué:** lo que toca el contrato o el funcionamiento del bot no me corresponde; lo que protege la operación del cliente mientras tanto, sí.
