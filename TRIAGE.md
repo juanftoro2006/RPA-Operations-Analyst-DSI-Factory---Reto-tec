@@ -10,6 +10,29 @@
 
 ## 2. Plan de las primeras dos horas
 
+## 2. Plan de las primeras dos horas
+
+No asigno una hora fija a cada paso: trabajo por urgencia. Las únicas horas fijas son los dos hitos que marca el enunciado (7:50 y 8:00).
+
+Al llegar a las 7:30 confirmo lo que muestran los anexos: la radicación sigue caída, la memoria del servidor sigue llena y la cola sigue en 1.030. Con eso tengo claros el P1, el P2 y el P3.
+
+1. **P1, radicación (Cliente A):**
+   - Le confirmo a la coordinadora que recibí su mensaje urgente y que estoy en ello.
+   - A las 7:50 escalo a la Dirección de Operaciones de Producto para que libere o aumente la memoria y reinicie el bot, atendido como caso Elite. Le pregunto también si autorizaciones corre en el mismo servidor.
+   - Si en 30 minutos la Dirección no responde, escalo al líder técnico.
+   - A las 8:00 le respondo a la coordinadora en el mismo hilo con lo que sé: qué pasó, qué se está haciendo y cuándo le vuelvo a escribir, aunque no esté resuelto.
+   - Cuando la Dirección actúe, compruebo que el bot arrancó, que la cola tiene consumidor y que las 1.030 empiezan a bajar.
+
+2. **P2, facturas rechazadas por NIT (Cliente B):**
+   - Le informo al Cliente B que el NIT del prestador no coincide con el registrado ante la EPS y le pido confirmar cuál es el correcto.
+   - Abro ticket al RPA Developer para que revise y corrija el dato.
+   - No reproceso las 3.200 facturas hasta que el NIT esté corregido.
+
+3. **P3, informes internos:**
+   - Abro ticket al RPA Developer para que restituya la plantilla resumen_v2 y se generen los informes pendientes desde el 14.
+
+Cierro las dos horas dejando registro de lo hecho y de lo que queda pendiente con cada responsable.
+
 ## 3. Lo que no voy a hacer
 
 ## 4. La llamada que nadie contesta
