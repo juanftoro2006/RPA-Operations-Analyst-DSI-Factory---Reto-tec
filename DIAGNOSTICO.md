@@ -23,10 +23,48 @@
 
 El proceso inicia normal radicando 812 facturas, sin embargo el worker-1 del bot_radicacion consume casi toda la memoria del servidor 15.5 GB de 16 GB y el kernel mata el proceso. Como consecuencia, el supervisor de la operación reinicia el worker-1 y en 5 intentos falla por timeout de 30 s al conectar con la base de datos rpa-prod-db:5432; por consiguiente, el proceso termina con estado FAILED.  Por lo tanto el timeout es consecuencia y no causa; la conexión funcionó mientras se radicaban 812 facturas y el error solo aparece en los reinicios, luego de que el Kernel mató el worker-1.
 
+## 3. Hallazgos: mismo incidente o independientes
 
-## 3. Mismo incidente o independientes
-| 
-- 15-oct 10:04 UTC (05:04 Colombia): primera factura del Cliente B rechazada por NIT inválido; empieza a llenarse q.facturacion.electronica.dlq.
+### Bloque 1: el servidor se quedó sin memoria (desde el 17 de octubre)
+
+Es un solo incidente que se ve de varias formas:
+
+- **El bot de radicación del Cliente A falló tres noches seguidas (17, 18 y 19).** El tablero lo marca en 0% los tres días y el log muestra el mismo patrón cada noche. No son tres fallas distintas: es la misma repitiéndose.
+- **Hay 1.030 facturas esperando en la cola sin que nadie las procese.** Es lo que quedó pendiente la primera noche (1.842 − 812). Que el número siga igual el 19 confirma que las otras dos noches no se radicó nada.
+- **El portal de la EPS respondió lento esa noche (8,4 s, cuando lo normal es 1,2 s).** Ocurrió cuando el servidor ya estaba al 96% de memoria. Lo incluyo como síntoma, con una duda: no sé si lo causó el servidor o el propio portal.
+- **El bot de autorizaciones del Cliente A tarda el doble desde el 17 (de 22 a 44 minutos).** Lo agrupo aquí porque empieza el mismo día y es del mismo cliente. No sé si corre en el mismo servidor; lo confirmaría con la Dirección de Operaciones de Producto.
+
+**Por qué es un solo incidente:** todo empieza el mismo día y todo sale del mismo servidor sin memoria.
+
+### Bloque 2: facturas rechazadas por NIT (desde el 15 de octubre)
+
+Es un incidente distinto al del bloque 1:
+
+- **El bot de facturación electrónica del Cliente B aparece con 92% de éxito desde el 15.** Cada día falla 1 de sus 12 ejecuciones.
+- **Hay 3.200 facturas del Cliente B apartadas en una cola de errores (DLQ) y nadie las está procesando.** Todas tienen el mismo error: el NIT del prestador no coincide con el que tiene registrado la EPS. La primera llegó el 15 a las 10:04 UTC y la última el 19.
+- **La cola normal de facturación sí funciona:** tiene 2 consumidores y su mensaje más antiguo es de hace 3 minutos. El bot está vivo; lo que falla son los datos.
+
+**Por qué es independiente:** es otro cliente (B), otra cola, empezó dos días antes que el problema de memoria (el 15, no el 17) y el error es de un dato (el NIT), no del servidor.
+
+**Lo que no sé:** por qué cambió o quedó mal el NIT. Lo preguntaría al Cliente B y al RPA Developer.
+
+### Bloque 3: informes internos sin plantilla (desde el 14 de octubre)
+
+Es un tercer incidente, independiente de los otros dos:
+
+- **El bot de informes internos de DSI falló el 14 y luego todos los días desde el 16.** Solo el 13 y el 15 terminó bien. Cuando falla dura 2 minutos en vez de 4: se cae al empezar.
+- **Hay 18 informes apartados en una cola de errores (DLQ) y nadie los está procesando.** El error es siempre el mismo: no encuentra la plantilla "resumen_v2". Los informes de la muestra (días 14, 16 y 17) coinciden con los días en que falló.
+
+**Por qué es independiente:** es un bot interno de DSI, no de un cliente; empezó el 14, antes que los otros dos bloques; y el error es una plantilla que falta, no el servidor ni un dato de facturación.
+
+**Lo que no sé:** por qué falta la plantilla y por qué el 15 sí funcionó. Lo preguntaría al RPA Developer.
+
+### Fuera de los bloques: el kardex no es un incidente
+
+- **El bot de kardex del Cliente C aparece en 0% el 17 y el 18.** Pero corre de lunes a viernes, y esos días fueron sábado y domingo. El mismo tablero dice que no se esperaba ninguna ejecución (0 esperadas).
+- **El lunes 19 volvió a correr bien (100%) y su cola está vacía, con 1 consumidor.**
+
+**Por qué no es un incidente:** el 0% sale de dividir entre cero ejecuciones esperadas, no de una falla. El tablero lo pinta como problema, pero el bot hizo exactamente lo que debía.
 
 ## 4. Lo que parece problema y no lo es, y lo que no lo parece y sí lo es
 
