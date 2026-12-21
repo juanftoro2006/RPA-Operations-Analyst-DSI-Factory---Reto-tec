@@ -42,3 +42,25 @@ Cierro las dos horas dejando registro de lo hecho y de lo que queda pendiente co
 5. **No reproceso las 3.200 facturas rechazadas.** Mientras el NIT no esté corregido, volverían a fallar. Cuando se corrija, se reprocesan por lotes.
 
 ## 4. La llamada que nadie contesta
+
+Lo primero es no actuar por desesperación. El cierre es en dos días: es grave, pero no se resuelve esta madrugada a cualquier costo.
+
+### Qué haría
+
+1. Cambiar de canal. Si el correo o el chat no funcionaron, llamo o escribo por WhatsApp al desarrollador, al líder técnico y a la Dirección de Operaciones, y vuelvo a intentarlo cada hora.
+2. Mantener el registro actualizado con cada intento: a quién, por qué canal y a qué hora.
+3. A primera hora, avisarle al cliente con honestidad: el bot sigue caído, qué se está haciendo y que el cierre está en riesgo, para que pueda prepararse. No espero a que pregunte.
+
+### Qué no haría bajo ninguna circunstancia
+
+1. Usar credenciales o accesos de otra persona, ni validar o aprobar nada en su nombre. Suplantar a alguien no es correcto en ningún caso.
+2. Modificar código o lanzar ejecuciones. No está bajo mi responsabilidad; solo lo haría con entrenamiento y autorización por escrito, y a las 3 AM esa autorización no existe.
+3. Repetir o improvisar variantes del workaround del runbook que ya falló.
+4. Prometerle al cliente una hora de solución que no controlo, ni decirle que está resuelto si no lo está.
+
+### Qué dejaría registrado
+
+1. Línea de tiempo de la noche: el estado del bot, qué se intentó (el workaround) y con qué resultado.
+2. Cada contacto: a quién, por qué canal, a qué hora y si respondió.
+3. Estado de la cola e impacto en el cierre del cliente.
+4. El siguiente paso y su responsable, para que quien reciba el turno actúe de inmediato sin rehacer el análisis.
