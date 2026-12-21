@@ -21,8 +21,11 @@
 
 ## 2. Causa raíz
 
-## 3. Mismo incidente o independientes
+El proceso inicia normal radicando 812 facturas, sin embargo el worker-1 del bot_radicacion consume casi toda la memoria del servidor 15.5 GB de 16 GB y el kernel mata el proceso. Como consecuencia, el supervisor de la operación reinicia el worker-1 y en 5 intentos falla por timeout de 30 s al conectar con la base de datos rpa-prod-db:5432; por consiguiente, el proceso termina con estado FAILED.  Por lo tanto el timeout es consecuencia y no causa; la conexión funcionó mientras se radicaban 812 facturas y el error solo aparece en los reinicios, luego de que el Kernel mató el worker-1.
 
+
+## 3. Mismo incidente o independientes
+| 
 - 15-oct 10:04 UTC (05:04 Colombia): primera factura del Cliente B rechazada por NIT inválido; empieza a llenarse q.facturacion.electronica.dlq.
 
 ## 4. Lo que parece problema y no lo es, y lo que no lo parece y sí lo es
