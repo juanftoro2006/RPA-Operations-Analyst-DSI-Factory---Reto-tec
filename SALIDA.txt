@@ -1,0 +1,33 @@
+﻿== 1. Líneas por nivel ==
+DEBUG: 2
+INFO: 20
+WARN: 4
+ERROR: 12
+FATAL: 1
+ERROR más temprano: 2026-10-17 02:31:14 UTC / 2026-10-16 21:31:14 Colombia - [kernel] Out of memory: Killed process 20614 (python3) total-vm:15914208kB anon-rss:15502112kB
+
+== 2. Datos de paciente (enmascarados) ==
+2026-10-17 02:09:31 UTC paciente_id=******81 nombre=R.E.M.Q. dx=C
+2026-10-17 02:09:44 UTC paciente_id=******92 nombre=J.A.B.R. dx=I
+
+== 3. Bots con duración +50% vs. primeros 3 días ==
+2026-10-19 bot_autorizaciones: base 22.0 min -> 44.0 min (+100%)
+
+== 4. Filas con tasa_exito < 100% ==
+2026-10-17 bot_radicacion_eps: 0% (ok=0, error=1)
+2026-10-18 bot_radicacion_eps: 0% (ok=0, error=1)
+2026-10-19 bot_radicacion_eps: 0% (ok=0, error=1)
+2026-10-15 bot_facturacion_electronica: 92% (ok=11, error=1)
+2026-10-16 bot_facturacion_electronica: 92% (ok=11, error=1)
+2026-10-17 bot_facturacion_electronica: 92% (ok=11, error=1)
+2026-10-18 bot_facturacion_electronica: 92% (ok=11, error=1)
+2026-10-19 bot_facturacion_electronica: 92% (ok=11, error=1)
+2026-10-14 bot_informes_internos: 0% (ok=0, error=1)
+2026-10-16 bot_informes_internos: 0% (ok=0, error=1)
+2026-10-17 bot_informes_internos: 0% (ok=0, error=1)
+2026-10-18 bot_informes_internos: 0% (ok=0, error=1)
+2026-10-19 bot_informes_internos: 0% (ok=0, error=1)
+
+== 5. Colas (PARTE 1) ==
+Sin consumidores: q.radicacion.eps (1030 listos)
+DLQ con más de 100: q.facturacion.electronica.dlq (3200 listos)
