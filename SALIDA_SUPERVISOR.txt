@@ -1,0 +1,23 @@
+﻿[P1] bot_radicacion_eps
+    - Memoria >= 90%: primera vez 2026-10-17 02:14:08 UTC / 2026-10-16 21:14:08 Colombia (91%); máximo 99% a las 2026-10-17 02:29:58 UTC / 2026-10-16 21:29:58 Colombia
+    - Cola q.radicacion.eps sin consumidores (1030 mensajes listos)
+    - Falla 2026-10-17: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-18: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-19: tasa 0% (ok=0, error=1)
+    - Datos sensibles en el log: 2 líneas. Horas: 2026-10-17 02:00 UTC (2)
+[P1] bot_autorizaciones
+    - Duración 2026-10-19: 44.0 min vs base 22.0 min (+100%)
+[P2] bot_facturacion_electronica
+    - Dead-letter q.facturacion.electronica.dlq con 3200 mensajes
+    - Falla 2026-10-15: tasa 92% (ok=11, error=1)
+    - Falla 2026-10-16: tasa 92% (ok=11, error=1)
+    - Falla 2026-10-17: tasa 92% (ok=11, error=1)
+    - Falla 2026-10-18: tasa 92% (ok=11, error=1)
+    - Falla 2026-10-19: tasa 92% (ok=11, error=1)
+[P3] bot_informes_internos
+    - Falla 2026-10-14: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-16: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-17: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-18: tasa 0% (ok=0, error=1)
+    - Falla 2026-10-19: tasa 0% (ok=0, error=1)
+Sin alertas: bot_kardex_medicamentos

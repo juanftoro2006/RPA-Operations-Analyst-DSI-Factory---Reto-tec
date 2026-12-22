@@ -58,3 +58,17 @@ q.prueba.dlq                       150              0             0   1 dia 2 ho
 q.otra.dlq                          10              0             0   4 horas
 
 == PARTE 2 · MUESTRA ==
+
+## Líneas de memoria en el Anexo A
+
+Líneas WARN del componente [host-monitor]. En el anexo solo trae memoria,
+pero se filtra por el texto "Uso de memoria" por si aparece otra métrica.
+
+Formato del mensaje:
+Uso de memoria en <servidor>: NN% (X.X GB / Y GB)
+
+- El porcentaje viene entero en el anexo, pero puede traer decimales.
+
+Ejemplos (inventados):
+2026-01-05 10:00:00 UTC WARN [host-monitor] Uso de memoria en servidor-prueba-01: 88% (7.0 GB / 8 GB)
+2026-01-05 10:07:30 UTC WARN [host-monitor] Uso de memoria en servidor-prueba-01: 93% (7.4 GB / 8 GB)
