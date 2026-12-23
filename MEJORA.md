@@ -8,8 +8,8 @@ No es solo radicación: autorizaciones duplicó su duración con 100% de éxito,
 
 ## Por qué este y no otro
 
-Cada problema de los anexos se volvió incidente porque nadie se enteró a tiempo: con un aviso temprano, la memoria, el NIT y la plantilla se habrían atendido el mismo día.
-Es un solo problema operativo, no seis: falta quien mire.
+Cada problema de los anexos se volvió incidente porque nadie se enteró a tiempo: con un aviso temprano, la memoria, el NIT y la plantilla se habrían podido atender el mismo día.
+Es un solo problema operativo, no varios: falta quien mire.
 Y está dentro de lo que operación puede hacer: no toca el código de los bots ni la infraestructura, que según el Anexo C no son nuestros.
 
 ## Qué hice
@@ -23,3 +23,8 @@ Los datos de pacientes solo se cuentan por hora, nunca se muestran. Reutiliza lo
 10 pruebas con datos inventados: por ejemplo, 89% de memoria no alerta, una DLQ pequeña sin consumidores no alerta, kardex el fin de semana no alerta y la salida no trae nombre, documento ni diagnóstico.
 Lo corrí sobre los anexos reales (`SALIDA_SUPERVISOR.txt`) y coincide con mi diagnóstico: radicación P1 primero, autorizaciones P1, facturación P2, informes P3 y kardex sin alertas.
 Al revisar encontré dos huecos y los corregí: informes salía "sin alertas" aunque fallaba a diario, y autorizaciones salía antes que radicación.
+
+## Qué le falta
+
+En producción: correr cada 5 minutos en un servidor aparte (nunca en ec2-prod-rpa-03, porque caería con el bot), leer RabbitMQ, el log y el tablero en vivo, avisar al canal de turno y dejar una señal de "estoy vivo" para vigilar al vigilante.
+Los umbrales (90%, +50%, 100) son supuestos a confirmar con Dirección; apagar DEBUG en producción es un ticket al RPA Developer; y el siguiente paso es un agente de IA que reciba solo este reporte enmascarado y redacte el aviso al cliente, que una persona revisa antes de enviar.
