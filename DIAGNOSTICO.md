@@ -21,11 +21,11 @@
 
 ## 2. Causa raíz
 
-El proceso inicia normal radicando 812 facturas, sin embargo el worker-1 del bot_radicacion consume casi toda la memoria del servidor 15.5 GB de 16 GB y el kernel mata el proceso. Como consecuencia, el supervisor de la operación reinicia el worker-1 y en 5 intentos falla por timeout de 30 s al conectar con la base de datos rpa-prod-db:5432; por consiguiente, el proceso termina con estado FAILED.  Por lo tanto el timeout es consecuencia y no causa; la conexión funcionó mientras se radicaban 812 facturas y el error solo aparece en los reinicios, luego de que el Kernel mató el worker-1.
+El proceso inicia normal radicando 812 facturas, sin embargo el worker-1 del bot_radicacion consume casi toda la memoria del servidor 15,5 GB de 16 GB y el kernel mata el proceso. Como consecuencia, el supervisor de la operación reinicia el worker-1 y en 5 intentos falla por timeout de 30 s al conectar con la base de datos rpa-prod-db:5432; por consiguiente, el proceso termina con estado FAILED.  Por lo tanto el timeout es consecuencia y no causa; la conexión funcionó mientras se radicaban 812 facturas y el error solo aparece en los reinicios, luego de que el kernel mató el worker-1.
 
 ## 3. Hallazgos: mismo incidente o independientes
 
-### Bloque 1: el servidor se quedó sin memoria (desde el 17 de octubre)
+### Bloque 1: el servidor se quedó sin memoria (desde el 17 de octubre; fechas del tablero, en UTC)
 
 Es un solo incidente que se ve de varias formas:
 
@@ -71,7 +71,7 @@ Es un tercer incidente, independiente de los otros dos:
 ### Parece un problema y no lo es
 
 - **El kardex del Cliente C en 0% el 17 y el 18.** Esos días fueron sábado y domingo y el bot solo corre de lunes a viernes. El tablero dice que no se esperaba ninguna ejecución; el 0% sale de dividir entre cero, no de una falla.
-- **El error de conexión con la base de datos.** Es lo que más se repite en el log (cerca de 200 líneas) y parece la causa. No lo es: la conexión funcionó durante las 812 facturas y el error solo aparece después de que el servidor se quedó sin memoria (ver P2).
+- **El error de conexión con la base de datos.** Es lo que más se repite en el log (cerca de 200 líneas) y parece la causa. No lo es: la conexión funcionó durante las 812 facturas y el error solo aparece después de que el servidor se quedó sin memoria (ver sección 2).
 
 ### No parece un problema y sí lo es
 
