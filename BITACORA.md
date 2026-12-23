@@ -1,3 +1,5 @@
+# Bitácora
+
 ## Herramienta de IA y forma de uso
 
 Usé dos herramientas, con roles separados:
@@ -21,6 +23,7 @@ Dividí el trabajo en tres manos:
 
 ## Qué me entregó mal y cómo me di cuenta
 
+- El error fue mío: le pegué al chat líneas de los anexos, incluida una del log DEBUG con datos de un paciente. En ia/sesiones esos datos van enmascarados. De ahí sale la regla 2.
 - El chat calculó mal cuánto tardó en saberse la caída: dijo 34 horas. Al contar del viernes 9:31 p. m. al lunes 7:30 a. m. eran 58, y cuadró con la edad de la cola (2 días 9 horas). Lo corregí antes de escribir MEJORA.md.
 - El primer encargo del supervisor, redactado con el chat, tenía un hueco: con 5 señales, informes salía "sin alertas" aunque fallaba a diario. Lo vi al comparar la salida esperada con el Anexo B y agregué la señal de días con fallas.
 - La primera versión ordenaba por nombre dentro de la misma prioridad, y autorizaciones salía antes que radicación, contra mi TRIAGE. Lo vi en la corrida real y pedí ordenar por tipos de señal distintos.
@@ -40,3 +43,8 @@ Dividí el trabajo en tres manos:
 1. Al agente se le delega lo que se puede comprobar: detectar, contar, alertar, escribir código con datos falsos y redactar borradores. Las prioridades y las decisiones las toma una persona.
 2. Nunca recibe datos crudos de pacientes (nombres, documentos, direcciones, diagnósticos ni historias clínicas), y nunca actúa solo en producción: no reinicia, no reprocesa, no le escribe al cliente sin revisión. No es negociable.
 3. Antes de actuar sobre lo que entregó, verifico de dónde salieron los datos, que el resultado coincida con lo que yo esperaba según la fuente, que el formato sea el pedido y qué dejó por fuera.
+
+## Tiempo y revisión final
+
+- El enunciado estima 5 horas. No llevé la cuenta exacta: por las horas del registro del chat fueron cerca de 19 horas de trabajo con él, más el tiempo con Claude Code y revisando solo, así que más de 20 horas, unas cuatro veces lo estimado. Lo dediqué a entender cada anexo antes de escribir. No dejé partes por fuera.
+- Revisión final (22-dic en la noche) con el chat: señaló inconsistencias de fechas y redacción en los informes, y las correcciones las apliqué yo. CLAUDE.md lo completé al final con las reglas que antes iban en cada encargo. Esa conversación no está en ia/sesiones porque fue después de exportarla.
